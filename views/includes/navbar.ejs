@@ -1,0 +1,81 @@
+<style>
+    /* Search form container tweaks */
+    .navbar .d-flex {
+        max-width: 500px;
+        width: 100%;
+    }
+
+    .navbar .form-control {
+        border-radius: 20px;
+        padding: 0.4rem 1rem;
+        font-size: 0.9rem;
+        border: 1px solid #ced4da;
+        transition: border-color 0.3s ease;
+    }
+
+    .navbar .form-control:focus {
+        border-color: #0d6efd;
+        box-shadow: 0 0 5px rgba(13, 110, 253, 0.5);
+    }
+
+    .navbar .btn-outline-primary {
+        border-radius: 20px;
+        padding: 0.4rem 1rem;
+        font-size: 0.9rem;
+    }
+
+    @media (max-width: 576px) {
+        .navbar .d-flex {
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .navbar .form-control,
+        .navbar .btn-outline-primary {
+            width: 100%;
+        }
+    }
+</style>
+
+<nav class="navbar navbar-expand-md bg-body-light border-bottom sticky-top">
+    <div class="container-fluid">
+        <a class="navbar-brand" href="/listings"><i class="fa-solid fa-compass"></i></a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavAltMarkup">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarNavAltMarkup">
+            <!-- Left navigation links -->
+            <div class="navbar-nav me-auto">
+                <a class="nav-link" href="/listings">Explore</a>
+            </div>
+
+            <!-- Bootstrap search form -->
+            <form class="d-flex mx-3 align-items-center" role="search" action="/listings/search" method="GET">
+                <div class="input-group">
+                    <span class="input-group-text bg-white border-end-0">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                    </span>
+                    <input class="form-control border-start-0" type="search" name="query"
+                        placeholder="Search listings...">
+                    <button class="btn btn-outline-primary" type="submit">Search</button>
+                </div>
+            </form>
+
+
+            <!-- Right navigation links -->
+            <div class="navbar-nav ms-auto">
+                <a class="nav-link" href="/listings/new">Add New Listings</a>
+
+                <% if (!currentUser) { %>
+                    <a class="nav-link" href="/signup"><b>Sign up</b></a>
+                    <a class="nav-link" href="/login"><b>Login</b></a>
+                    <% } %>
+
+                        <% if (currentUser) { %>
+                            <a class="nav-link" href="/logout"><b>Logout</b> (<%= currentUser.username %>)</a>
+                            <% } %>
+            </div>
+        </div>
+    </div>
+</nav>
